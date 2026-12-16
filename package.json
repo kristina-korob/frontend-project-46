@@ -11,6 +11,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "lodash": "^4.18.1",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
