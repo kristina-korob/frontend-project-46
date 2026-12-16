@@ -12,6 +12,7 @@ const options = {
   },
 }
 
+
 const { values } = parseArgs({ options, strict: false })
 
 if (values.help) {
