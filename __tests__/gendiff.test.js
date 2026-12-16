@@ -4,7 +4,9 @@ import { expect, test } from 'vitest'
 import genDiff from '../index.js'
 
 const getFixturePath = (filename) => path.join(import.meta.dirname, '..', '__fixtures__', filename)
-const readFixture = (filename) => readFileSync(getFixturePath(filename), 'utf-8').trim()
+const readFixture = (filename) => readFileSync(getFixturePath(filename), 'utf-8')
+  .replace(/\r\n/g, '\n')
+  .trim()
 
 test.each([
   ['file1.json', 'file2.json'],
