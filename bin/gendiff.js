@@ -6,6 +6,11 @@ const options = {
     type: 'boolean',
     short: 'V',
   },
+  format: {
+    type: 'string',
+    short: 'f',
+    default: 'stylish',
+  },
   help: {
     type: 'boolean',
     short: 'h',
