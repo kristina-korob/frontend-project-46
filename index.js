@@ -1,7 +1,7 @@
 import path from 'node:path'
 import parse from './src/parsers.js'
 
-const buildDiff = (data1, data2) => {
+const buildDiff = (_data1, _data2) => {
   return ''
 }
 
