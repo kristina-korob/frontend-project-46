@@ -11,21 +11,15 @@ const readFixture = (filename) => readFileSync(getFixturePath(filename), 'utf-8'
 test.each([
   ['file1.json', 'file2.json'],
   ['file1.yml', 'file2.yml'],
-])('stylish comparison (%s, %s)', (file1, file2) => {
+])('gendiff (%s, %s)', (file1, file2) => {
   const filepath1 = getFixturePath(file1)
   const filepath2 = getFixturePath(file2)
-  const expected = readFixture('expected_stylish.txt')
 
-  expect(genDiff(filepath1, filepath2)).toEqual(expected)
-})
+  expect(genDiff(filepath1, filepath2)).toEqual(readFixture('expected_stylish.txt'))
+  expect(genDiff(filepath1, filepath2, 'stylish')).toEqual(readFixture('expected_stylish.txt'))
+  expect(genDiff(filepath1, filepath2, 'plain')).toEqual(readFixture('expected_plain.txt'))
 
-test.each([
-  ['file1.json', 'file2.json'],
-  ['file1.yml', 'file2.yml'],
-])('plain comparison (%s, %s)', (file1, file2) => {
-  const filepath1 = getFixturePath(file1)
-  const filepath2 = getFixturePath(file2)
-  const expected = readFixture('expected_plain.txt')
-
-  expect(genDiff(filepath1, filepath2, 'plain')).toEqual(expected)
+  const jsonResult = genDiff(filepath1, filepath2, 'json')
+  expect(() => JSON.parse(jsonResult)).not.toThrow()
+  expect(jsonResult).toEqual(readFixture('expected_json.txt'))
 })
